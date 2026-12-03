@@ -37,12 +37,13 @@
       <div class="hero-flex">
         <div class="hero-text">
           <p class="eyebrow">PHD CANDIDATE · COMPUTER VISION · GENERATIVE AI</p>
-          <h1>I build vision detection and segmentation models, and generative models that create the data to train them.</h1>
+          <h1>I build generative models that create new objects to fit the scene around them, together with their segmentation masks.</h1>
           <p class="hero-lede">
-            PhD candidate in AI &amp; Robotics at Sejong University, researching object detection for
-            embedded systems and generative frameworks for layout-conditioned RGB and multi-spectral
-            image synthesis at the IVPG Lab. Earlier work spans 3D SLAM robotics and embedded automotive
-            software at Robert Bosch.
+            AI PhD candidate at Sejong University's IVPG Lab with 4.5+ years of research on generative
+            models (diffusion, GAN), segmentation and detection. I take models through the full cycle:
+            data curation, training pipelines, evaluation, and inference-speed optimization down to an
+            edge device. Two first-author SCIE journal papers; research carried out under
+            government-funded R&amp;D programs (NRF, Seoul RISE).
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="mailto:hxnghia99k@gmail.com">Email Me</a>
@@ -67,15 +68,15 @@
             </div>
             <div class="info-item">
               <dt>FOCUS AREAS:</dt>
-              <dd>Object Detection · GANs · Diffusion Models</dd>
+              <dd>Diffusion Models · GANs · Segmentation &amp; Detection</dd>
             </div>
             <div class="info-item">
               <dt>AVAILABILITY:</dt>
-              <dd>Open to Full-time Roles from December 2026</dd>
+              <dd>Open to Full-time Roles from December 2026 · Visa: D-2 (eligible for E-7)</dd>
             </div>
             <div class="info-item">
               <dt>LANGUAGES:</dt>
-              <dd>Vietnamese (Native) · English (Advanced) · Korean (Basic)</dd>
+              <dd>Vietnamese (Native) · English (Fluent) · Korean (Basic)</dd>
             </div>
           </dl>
         </div>
@@ -101,19 +102,21 @@
             <span class="tag-pill">Academic</span>
             <span class="project-date">2022.03 &ndash; 2024.01</span>
           </div>
-          <h3>YOLOv4-SRm: Super-Resolution for Small Object Detection</h3>
+          <h3>Real-Time Small-Object Detection on an Edge AI Camera (YOLOv4-SRm)</h3>
           <p class="project-org">IVPG Lab, Sejong University &middot; Seoul, South Korea</p>
           <p class="project-desc">
-            A lightweight super-resolution module for YOLOv4 that boosts small-object detection in
-            surveillance and drone imagery while cutting compute cost. A pruned, quantized variant
-            (SSRm) was embedded on a Qualcomm QCS610 SoC for a real-time CCTV detection framework.
+            Feature-map super-resolution modules for the one-stage YOLOv4 detector: SRm fuses three
+            backbone and neck feature maps into one high-resolution map for tiny CCTV objects, and the
+            lighter SSRm needs about half the computation of the earlier FTT module. Benchmarked on a
+            curated 24K-image surveillance dataset and VisDrone2019, then deployed on a Qualcomm QCS610
+            AI camera (DSP, SNPE, 8-bit post-training quantization).
           </p>
-          <p class="project-stat">First Author · +11.38% AP50 (company data) · +6.29% AP50 (VisDrone2019) · 36 FPS on-device</p>
+          <p class="project-stat">First Author · MDPI Electronics 2024 · AP50 67.71 &rarr; 79.09 with 23% fewer params · +8.88 AP50 (VisDrone2019) · 36 FPS on-device</p>
           <div class="tag-row">
             <span class="tag">Object Detection</span>
             <span class="tag">YOLOv4</span>
-            <span class="tag">Model Compression</span>
-            <span class="tag">Embedded AI</span>
+            <span class="tag">Quantization</span>
+            <span class="tag">Edge AI</span>
           </div>
           <div class="project-links">
             <a href="https://github.com/hxnghia99/Yolov4_Learning" target="_blank" rel="noopener">GitHub</a>
@@ -126,17 +129,18 @@
             <span class="tag-pill">Academic</span>
             <span class="project-date">2024.01 &ndash; 2026.07</span>
           </div>
-          <h3>GAN-based Layout-Guided Fire Image &amp; Mask Generation</h3>
+          <h3>Single-Stage GAN for Fire Image &amp; Mask Generation</h3>
           <p class="project-org">IVPG Lab, Sejong University &middot; Seoul, South Korea</p>
           <p class="project-desc">
-            An end-to-end layout-conditioned GAN pipeline combining image-to-image and layout-to-image
-            translation to generate photorealistic fire images together with COCO-format bounding boxes
-            and segmentation masks — with no manual annotation effort.
+            One GAN that combines image-to-image translation (a U-Net that preserves the background) and
+            layout-to-image generation (ISLA-Norm) to insert fire and smoke at given boxes, and outputs
+            segmentation masks without any mask labels through weak supervision. Image-, object- (RoIAlign)
+            and background-level discriminators; RDAGAN re-implemented from its paper for a fair comparison.
           </p>
-          <p class="project-stat">First Author · FID &minus;4.79 vs. PaintByExample · +4.6% mAP · +4.44% mIoU</p>
+          <p class="project-stat">First Author · IEEE Access 2026 · FID 68.73 · +4.6 pts mAP (YOLOv9) · +4.44 pts mIoU (U-Net) · 15.5 ms / image</p>
           <div class="tag-row">
             <span class="tag">GANs</span>
-            <span class="tag">Data Augmentation</span>
+            <span class="tag">Weak Supervision</span>
             <span class="tag">Detection</span>
             <span class="tag">Segmentation</span>
           </div>
@@ -151,17 +155,20 @@
             <span class="tag-pill">Academic</span>
             <span class="project-date">2025.06 &ndash; Present</span>
           </div>
-          <h3>Diffusion-based Multi-Spectral Fire Synthesis</h3>
+          <h3>Layout-Conditioned Diffusion for RGB&ndash;NIR Fire Image &amp; Mask Generation</h3>
           <p class="project-org">IVPG Lab, Sejong University &middot; Seoul, South Korea</p>
           <p class="project-desc">
-            A layout-conditioned diffusion model using a layout-aware cross-attention mechanism to
-            synthesize fire &amp; smoke imagery, extended to synchronized cross-spectral (RGB + NIR)
-            generation with automatic segmentation-mask refinement during the reverse process.
+            A 568.5M-parameter diffusion U-Net trained from scratch to generate pixel-aligned RGB and NIR
+            images, with an object-aware cross-attention conditioned on layout boxes and CLIP image
+            embeddings so inserted objects blend with the scene. ANFR, a training-free module, turns
+            attention maps and the generated NIR image into a segmentation mask for every image. Trained
+            on heterogeneous data using box labels only.
           </p>
-          <p class="project-stat">First Author · Ongoing dissertation work</p>
+          <p class="project-stat">First Author · PhD dissertation · RGB FID 66.08 · NIR FID 77.63 · +5.2 pts mAP · +5.24 pts mIoU</p>
           <div class="tag-row">
             <span class="tag">Diffusion Models</span>
             <span class="tag">Cross-Attention</span>
+            <span class="tag">CLIP</span>
             <span class="tag">Multi-Spectral Imaging</span>
           </div>
           <div class="project-links">
@@ -178,7 +185,7 @@
           <h3>Mobile Robot with 3D SLAM &amp; Deep Learning</h3>
           <p class="project-org">Autonomic Control Lab, HCMUT &middot; Ho Chi Minh City, Vietnam</p>
           <p class="project-desc">
-            Designed and built a three-wheel mobile robot running RTABMAP 3D SLAM on ROS1 with RPLidar
+            Designed and built a three-wheel mobile robot running RTAB-Map 3D SLAM on ROS1 with RPLidar
             and RealSense D435i, with AMCL localization, Dijkstra path planning, and Dynamic Window
             obstacle avoidance — integrated with deep-learning-based human tracking over Wi-Fi.
           </p>
@@ -186,6 +193,7 @@
           <div class="tag-row">
             <span class="tag">ROS</span>
             <span class="tag">3D SLAM</span>
+            <span class="tag">Point Clouds</span>
             <span class="tag">Robotics</span>
           </div>
           <div class="project-links">
@@ -232,18 +240,19 @@
           <div class="timeline-date">2022.03 &ndash; Present</div>
           <div class="timeline-body">
             <h3>PhD Researcher</h3>
-            <p class="timeline-org">IVPG Laboratory, Sejong University &middot; Seoul, South Korea</p>
-            <p class="timeline-summary">First-author research on lightweight object detection and generative data synthesis for fire-detection systems.</p>
+            <p class="timeline-org">IVPG Laboratory, Sejong University &middot; Seoul, South Korea &middot; funded by NRF and Seoul RISE government R&amp;D programs</p>
+            <p class="timeline-summary">First-author research on generative models that create objects with their segmentation masks, and on real-time small-object detection for edge devices. Led each project from problem definition to publication.</p>
             <ul class="timeline-list">
-              <li>Designed a lightweight super-resolution module for YOLOv4 (SRm), improving AP50 by 11.38% and 6.29% on company and VisDrone2019 datasets while reducing parameters versus vanilla YOLOv4.</li>
-              <li>Pruned and quantized a simplified variant (SSRm) and deployed it on a Qualcomm QCS610 SoC, reaching 36 FPS for a real-time CCTV detection framework.</li>
-              <li>Built a layout-conditioned GAN pipeline generating photorealistic fire images with automatic COCO annotations, lowering FID by 4.79 and improving downstream detection (+4.6% mAP) and segmentation (+4.44% mIoU).</li>
-              <li>Developing diffusion-based layout-conditioned models for synchronized RGB/NIR multi-spectral fire synthesis with automatic mask refinement (ongoing dissertation work).</li>
+              <li>Trained a 568.5M-parameter diffusion U-Net from scratch on a single A100 (450K iterations, FP16 mixed precision, micro-batching, EMA, classifier-free guidance, 50-step DDIM sampling) to generate pixel-aligned RGB and NIR images.</li>
+              <li>Designed an object-aware cross-attention conditioned on layout boxes and CLIP image embeddings for controllable, object-level generation inside existing scenes; built ANFR, a training-free module that turns attention maps and the generated NIR image into segmentation masks.</li>
+              <li>Benchmarked against 5 baselines trained or run under one setup (incl. LayoutDiffusion, Paint by Example, FLAME Diffuser): RGB FID 66.08; NIR FID 77.63 vs. 85.29 (F-ViTA); largest downstream gains among 7 methods: +5.2 pts mAP (YOLOv9), +5.24 pts mIoU (U-Net).</li>
+              <li>Designed a single-stage GAN combining image-to-image and layout-to-image translation that outputs segmentation masks without mask labels: FID 68.73, 15.5 ms per image (77.0M params, RTX 3090); generated data lifted YOLOv9 mAP by 4.6 pts and U-Net mIoU by 4.44 pts (IEEE Access 2026).</li>
+              <li>Proposed feature super-resolution modules for YOLOv4 on a 24K-image CCTV dataset (AP50 67.71 &rarr; 79.09 with 23% fewer parameters; +8.88 pts on VisDrone2019) and deployed the model on a Qualcomm QCS610 DSP via SNPE with 8-bit post-training quantization at 36 FPS (MDPI Electronics 2024).</li>
             </ul>
             <div class="timeline-projects">
-              <a href="#project-yolov4-srm">Project: YOLOv4-SRm: Super-Resolution for Small Object Detection</a>
-              <a href="#project-gan-fire">Project: GAN-based Layout-Guided Fire Image &amp; Mask Generation</a>
-              <a href="#project-diffusion-fire">Project: Diffusion-based Multi-Spectral Fire Synthesis</a>
+              <a href="#project-diffusion-fire">Project: Layout-Conditioned Diffusion for RGB&ndash;NIR Fire Image &amp; Mask Generation</a>
+              <a href="#project-gan-fire">Project: Single-Stage GAN for Fire Image &amp; Mask Generation</a>
+              <a href="#project-yolov4-srm">Project: Real-Time Small-Object Detection on an Edge AI Camera</a>
             </div>
           </div>
         </div>
@@ -255,7 +264,7 @@
             <p class="timeline-org">Autonomic Control Lab, HCMUT &middot; Ho Chi Minh City, Vietnam</p>
             <p class="timeline-summary">Built a 3D-SLAM mobile robot integrated with deep-learning-based human tracking.</p>
             <ul class="timeline-list">
-              <li>Designed and built a three-wheel mobile robot (SolidWorks) running RTABMAP 3D SLAM on ROS1 with RPLidar and RealSense D435i.</li>
+              <li>Designed and built a three-wheel mobile robot (SolidWorks) running RTAB-Map 3D SLAM on ROS1 with RPLidar and RealSense D435i.</li>
               <li>Implemented AMCL localization, Dijkstra path planning, and Dynamic Window obstacle avoidance; validated Hector SLAM mapping and navigation in Gazebo and RViz.</li>
               <li>Integrated 3D SLAM with a deep-learning human-tracking model via a Wi-Fi client-server architecture.</li>
             </ul>
@@ -272,8 +281,8 @@
             <p class="timeline-org">Robert Bosch Engineering and Business Solutions VN &middot; Ho Chi Minh City, Vietnam</p>
             <p class="timeline-summary">Software developer on the RADAR team.</p>
             <ul class="timeline-list">
-              <li>Researched AUTOSAR architecture in the communication application layer.</li>
-              <li>Studied the CAN protocol used in automotive embedded systems.</li>
+              <li>Configured AUTOSAR RTE interfaces in the communication application layer.</li>
+              <li>Implemented CAN RX fault monitoring (DLC, timeout, checksum, alive counter) following CAN Matrix/DBC specifications.</li>
             </ul>
             <div class="timeline-projects">
               <a href="#project-autosar-can">Project: AUTOSAR Communication Layer &amp; CAN Protocol</a>
@@ -291,20 +300,20 @@
 
       <div class="edu-list">
         <div class="edu-item">
-          <h3>PhD Candidate in AI &amp; Robotics</h3>
-          <p class="edu-org">Sejong University, Seoul, South Korea &middot; 2022 &ndash; Present (Expected Feb 2027)</p>
+          <h3>Ph.D. Candidate (Combined M.S./Ph.D.) in AI &amp; Robotics</h3>
+          <p class="edu-org">Sejong University, Seoul, South Korea &middot; 2022.03 &ndash; 2027.02 (expected)</p>
           <div class="edu-detail">
             <p><strong>Advisor:</strong> Associate Professor Jae Kyu Suhr</p>
-            <p><strong>Dissertation (ongoing):</strong> Generative Frameworks for Layout-Conditioned RGB and Multi-Spectral Fire Image Synthesis to Enhance Detection and Segmentation Tasks</p>
+            <p><strong>Dissertation:</strong> Generative Framework for Layout-Conditioned RGB and NIR Fire Image Synthesis for Enhanced Fire Detection and Segmentation</p>
             <p><strong>GPA:</strong> 4.41 / 4.5</p>
           </div>
         </div>
         <div class="edu-item">
           <h3>B.E. in Electrical and Electronics Engineering</h3>
-          <p class="edu-org">Vietnam National University Ho Chi Minh City &ndash; HCMUT, Ho Chi Minh City, Vietnam &middot; 2017 &ndash; 2021</p>
+          <p class="edu-org">Vietnam National University Ho Chi Minh City &ndash; HCMUT, Ho Chi Minh City, Vietnam &middot; 2017.09 &ndash; 2021.08</p>
           <div class="edu-detail">
             <p><strong>Thesis:</strong> Mobile Robot Applied 3D SLAM &amp; Deep Learning</p>
-            <p><strong>GPA:</strong> 8.62 / 10</p>
+            <p><strong>GPA:</strong> 8.56 / 10</p>
             <p>Member of the Honor Class of Control Engineering and Automation</p>
           </div>
         </div>
@@ -319,20 +328,20 @@
 
       <div class="pub-list">
         <div class="pub-item">
-          <p class="pub-title">Diffusion-based Synchronized RGB-NIR Fire Image Synthesis along Segmentation Masks for Detection and Segmentation Tasks</p>
-          <p class="pub-meta">X.N. Huynh, J.K. Suhr &middot; Engineering Applications of Artificial Intelligence (Target Venue) &middot; 2027</p>
+          <p class="pub-title">Diffusion-based Layout-Conditioned RGB&ndash;NIR Fire Image Synthesis</p>
+          <p class="pub-meta">X.N. Huynh, J.K. Suhr &middot; Journal paper in preparation</p>
         </div>
         <div class="pub-item">
           <p class="pub-title"><a href="https://ieeexplore.ieee.org/abstract/document/11625754/" target="_blank" rel="noopener">Fire Image Generation Based on Image-to-Image and Layout-to-Image Translations for Detection and Segmentation Tasks</a></p>
-          <p class="pub-meta">X.N. Huynh, J.K. Suhr &middot; IEEE Access &middot; 2026</p>
+          <p class="pub-meta">X.N. Huynh, J.K. Suhr &middot; IEEE Access (SCIE), vol. 14 &middot; 2026 &middot; First author</p>
         </div>
         <div class="pub-item">
           <p class="pub-title"><a href="https://www.dbpia.co.kr/pdf/pdfView.do?nodeId=NODE12331909" target="_blank" rel="noopener">Diffusion-based Fire Image Synthesis for Generating Object Detection Datasets</a></p>
-          <p class="pub-meta">X.N. Huynh, J.K. Suhr &middot; Proc. 2025 Summer Conference of The Institute of Electronics and Information Engineers &middot; 2025</p>
+          <p class="pub-meta">X.N. Huynh, J.K. Suhr &middot; Proc. 2025 Summer Conference of The Institute of Electronics and Information Engineers (IEIE) &middot; 2025</p>
         </div>
         <div class="pub-item">
           <p class="pub-title"><a href="https://www.mdpi.com/2079-9292/13/2/409" target="_blank" rel="noopener">One-Stage Small Object Detection Using Super-Resolved Feature Map for Edge Devices</a></p>
-          <p class="pub-meta">X.N. Huynh, G.B. Jung, J.K. Suhr &middot; MDPI Electronics &middot; 2024</p>
+          <p class="pub-meta">X.N. Huynh, G.B. Jung, J.K. Suhr &middot; MDPI Electronics (SCIE), 13(2), 409 &middot; 2024 &middot; First author</p>
         </div>
       </div>
     </div>
@@ -345,24 +354,28 @@
 
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Generative AI</h3>
-          <p>Diffusion Models (DDPM, DDIM, Latent Diffusion), GANs (CycleGAN, SPADEGAN, LostGAN), cross-spectral image translation, transformer attention, layout-conditioning.</p>
+          <h3>Generative Models</h3>
+          <p>Diffusion models (DDPM, DDIM, latent diffusion, classifier-free guidance), GANs (CycleGAN, SPADE, LostGAN), conditional / inpainting-style generation, cross-attention, CLIP embeddings, RGB&ndash;NIR multi-spectral data.</p>
         </div>
         <div class="skill-card">
           <h3>Computer Vision</h3>
-          <p>Object detection, Semantic segmentation, YOLO (v4, v9), MLOps, Knowledge distillation, Multi-GPU training, CNNs, Classification, Model Pruning, Quantization.</p>
+          <p>Semantic segmentation (U-Net), object detection (YOLOv4/v8/v9), small-object detection, weakly supervised masks.</p>
         </div>
         <div class="skill-card">
-          <h3>Programming &amp; Frameworks</h3>
-          <p>Python (PyTorch, TorchVision, OpenCV, Pandas, NumPy, TensorFlow), C/C++, Matlab.</p>
+          <h3>Training, Evaluation &amp; Optimization</h3>
+          <p>Training pipelines, mixed precision (FP16), EMA, multi-GPU training; FID/KID, mAP, mIoU, Dice; inference cost (params, FLOPs, latency), 8-bit quantization, edge deployment (Qualcomm QCS610 DSP, SNPE).</p>
         </div>
         <div class="skill-card">
-          <h3>Tools</h3>
-          <p>Git, Docker, Linux, Jupyter Notebook, Hugging Face, Microsoft Azure, Isaac Sim.</p>
+          <h3>3D (Foundation)</h3>
+          <p>3D SLAM and point-cloud maps (RTAB-Map, ROS), SolidWorks.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Programming &amp; Tools</h3>
+          <p>Python (PyTorch, TorchVision, TensorFlow, OpenCV, NumPy, Pandas), C/C++, Hugging Face, Git, Docker, Linux, Microsoft Azure.</p>
         </div>
         <div class="skill-card">
           <h3>Languages</h3>
-          <p>Vietnamese (Native), English (Advanced, IELTS 7.0), Korean (Basic).</p>
+          <p>Vietnamese (Native), English (Fluent, IELTS 7.0), Korean (Basic).</p>
         </div>
       </div>
     </div>
@@ -389,7 +402,7 @@
   <section class="section" id="contact">
     <div class="wrap contact-wrap">
       <h2 class="section-title">Let's Connect</h2>
-      <p class="contact-lede">Open to internship and full-time opportunities in AI Research, Computer Vision, and Generative AI — feel free to reach out.</p>
+      <p class="contact-lede">Open to full-time opportunities in AI Research, Computer Vision, and Generative AI from December 2026 — feel free to reach out.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="mailto:hxnghia99k@gmail.com">Send Email</a>
         <a class="btn btn-ghost" href="https://github.com/hxnghia99" target="_blank" rel="noopener">GitHub</a>
@@ -402,7 +415,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; <span id="year"></span> Xuan-Nghia Huynh · Portfolio · Updated September 2026.</p>
+    <p>&copy; <span id="year"></span> Xuan-Nghia Huynh · Portfolio · Updated December 2026.</p>
   </div>
 </footer>
 

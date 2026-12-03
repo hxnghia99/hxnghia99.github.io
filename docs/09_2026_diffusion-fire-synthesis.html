@@ -22,10 +22,36 @@
       <a class="doc-back" href="../index.html#projects">&larr; Back to Projects</a>
       <p class="eyebrow">ACADEMIC · IVPG LAB, SEJONG UNIVERSITY</p>
       <h1 class="doc-page-title">Diffusion-based Layout-Conditioned Multi-Spectral Fire Synthesis</h1>
-      <p class="doc-meta">First Author &middot; 2024 &ndash; Present &middot; Seoul, South Korea &middot; Ongoing dissertation work</p>
+      <p class="doc-meta">First Author &middot; 2025 &ndash; Present &middot; Seoul, South Korea &middot; PhD dissertation; journal paper in preparation &middot; PyTorch, DDPM/DDIM, CLIP</p>
 
       <div class="doc-section">
-        <h2>Architecture</h2>
+        <h2>Problem</h2>
+        <p>
+          Near-infrared (NIR) cameras help reduce false fire alarms, but only a few hundred paired
+          RGB&ndash;NIR fire images are public. Generated images are only useful for training if they
+          come with labels &mdash; so the model must produce an image <em>and</em> its annotation.
+        </p>
+      </div>
+
+      <div class="doc-section">
+        <h2>Method</h2>
+        <p>
+          A normal RGB image and a layout (boxes + class) go in; pixel-aligned RGB and NIR images and a
+          binary segmentation mask come out.
+        </p>
+        <ul class="doc-list">
+          <li><strong>568.5M-parameter diffusion U-Net trained from scratch</strong> on 4-channel RGB&ndash;NIR data &mdash; one A100, 450K iterations, FP16 mixed precision, micro-batching, EMA, classifier-free guidance, 50-step DDIM sampling.</li>
+          <li><strong>Object-aware cross-attention</strong> that builds queries, keys and values from the layout and from CLIP image embeddings of each box region, so inserted objects blend with the surrounding scene.</li>
+          <li><strong>ANFR</strong>, a training-free module: attention maps give a prior, the generated NIR image decides which pixels belong to the object, and the RGB image refines the boundary &rarr; a segmentation mask for every generated image.</li>
+          <li><strong>Heterogeneous training data</strong> (RGB-only fire, paired RGB&ndash;NIR fire, paired RGB&ndash;NIR non-fire) using box labels only &mdash; the objective is a masked noise-prediction loss, with no segmentation masks needed.</li>
+        </ul>
+      </div>
+
+      <div class="doc-section">
+        <h2>Architecture (development stages)</h2>
+        <p>
+          The figures below document earlier stages of the design that led to the current model.
+        </p>
         <p>
           Given a real background photo, a layout (bounding boxes labeled &ldquo;fire&rdquo; /
           &ldquo;smoke&rdquo;), and a binary mask of that layout region, the model diffuses noise
@@ -101,14 +127,29 @@
       <div class="doc-section">
         <h2>Performance</h2>
         <p>
-          This is ongoing dissertation work, so results so far are qualitative rather than a
-          published benchmark. The model consistently localizes fire/smoke to the specified layout
-          region while leaving every pixel outside the mask identical to the original photo &mdash;
-          a guarantee that full-image generative baselines (which regenerate the whole frame) can't
-          give. The RGB+NIR extension is, to date, the only variant in this line of work producing a
-          synchronized thermal channel for the same generated event, which is what makes it useful for
-          training multi-spectral fire detectors. Quantitative evaluation (FID, and downstream
-          detection/segmentation gains, mirroring the GAN-based project's evaluation) is in progress.
+          Benchmarked against 5 baselines trained or run under one setup (incl. LayoutDiffusion,
+          Paint by Example, FLAME Diffuser). The evaluation protocol combines FID/KID with downstream
+          detection and segmentation. The model reaches <strong>RGB FID 66.08</strong> and
+          <strong>NIR FID 77.63</strong> (vs. 85.29 for F-ViTA, a dedicated visible-to-infrared
+          translator), and gives the largest detection and segmentation gains among 7 compared
+          generation methods.
+        </p>
+
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <caption>Downstream gains from generated training data</caption>
+            <thead><tr><th>Training data</th><th>YOLOv9 mAP</th><th>U-Net mIoU</th></tr></thead>
+            <tbody>
+              <tr><td>Real data only</td><td>58.8</td><td>75.68</td></tr>
+              <tr><td>+ GAN-based (IEEE Access 2026)</td><td>63.4</td><td>80.12</td></tr>
+              <tr class="doc-table-highlight"><td>+ Diffusion-based (this project)</td><td>64.0</td><td>80.92</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Cost:</strong> 168 h training on one A100; about 6.2 s per image with 50 sampling
+          steps &mdash; a documented trade-off against the 15.5 ms single-stage GAN.
         </p>
       </div>
 
@@ -132,7 +173,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; Xuan-Nghia Huynh &middot; Project &middot; Updated September 2026.</p>
+    <p>&copy; Xuan-Nghia Huynh &middot; Project &middot; Updated December 2026.</p>
   </div>
 </footer>
 
