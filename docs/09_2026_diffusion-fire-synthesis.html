@@ -45,6 +45,16 @@
           <li><strong>ANFR</strong>, a training-free module: attention maps give a prior, the generated NIR image decides which pixels belong to the object, and the RGB image refines the boundary &rarr; a segmentation mask for every generated image.</li>
           <li><strong>Heterogeneous training data</strong> (RGB-only fire, paired RGB&ndash;NIR fire, paired RGB&ndash;NIR non-fire) using box labels only &mdash; the objective is a masked noise-prediction loss, with no segmentation masks needed.</li>
         </ul>
+
+        <figure class="doc-figure">
+          <img src="../assets/figures/diffusion-rgbnir-pipeline.png" alt="Inference pipeline: a non-fire RGB image has its layout box masked to form the RGB condition, which is concatenated with noise and denoised by a U-Net with M-OaCA cross-attention fed by box and class embeddings plus CLIP embeddings of the box region; the U-Net outputs a pixel-aligned fire RGB and NIR pair, and ANFR combines attention maps with the RGB and NIR outputs into a binary fire mask">
+          <figcaption>Inference pipeline: a normal RGB image and a layout go in; pixel-aligned RGB and NIR images and a binary mask come out.</figcaption>
+        </figure>
+
+        <figure class="doc-figure">
+          <img src="../assets/figures/diffusion-rgbnir-examples.png" alt="Three generated examples, each showing the non-fire input, the fire layout box, the generated RGB fire image, the generated NIR image, and the segmentation mask produced by ANFR">
+          <figcaption>Generated examples: input image, layout, generated RGB, generated NIR and the mask produced by ANFR.</figcaption>
+        </figure>
       </div>
 
       <div class="doc-section">
